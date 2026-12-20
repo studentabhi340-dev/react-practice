@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GridPulse | Smart Meter Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M13.2 2 5 13h6l-.2 9L19 10h-6l.2-8Z"/></svg>
+      </div>
+      <span>GridPulse</span>
+    </div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-item active" data-section="overview">
+        <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z"/></svg>
+        Overview
+      </button>
+      <button class="nav-item" data-section="consumers">
+        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3ZM8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg>
+        Consumers
+      </button>
+      <button class="nav-item" data-section="peaks">
+        <svg viewBox="0 0 24 24"><path d="M3 17.25 9 11l4 4 8-9 1.5 1.32L13 18l-4-4-4.5 4.93L3 17.25Z"/></svg>
+        Peak demand
+      </button>
+      <button class="nav-item" data-section="recommendations">
+        <svg viewBox="0 0 24 24"><path d="M9 21h6v-1H9v1Zm3-19a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2Zm2.85 11.1-.85.52V15h-4v-1.38l-.85-.52A5 5 0 1 1 14.85 13.1Z"/></svg>
+        Recommendations
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="avatar">AO</div>
+      <div>
+        <strong>Analyst</strong>
+        <span>Utility operations</span>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CONSUMER INSIGHTS</p>
+        <h1>Demand overview</h1>
+      </div>
+      <div class="header-actions">
+        <label class="upload-button">
+          <svg viewBox="0 0 24 24"><path d="M11 16h2V8h4l-5-5-5 5h4v8Zm-6 4h14v-6h2v8H3v-8h2v6Z"/></svg>
+          <span>Upload meter data</span>
+          <input id="csvInput" type="file" accept=".csv,text/csv">
+        </label>
+        <button class="icon-button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8.15 11a2.3 2.3 0 0 0 4.3 0h-4.3Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="filter-row">
+      <div class="segmented" aria-label="Time range">
+        <button data-range="7">7 days</button>
+        <button class="active" data-range="30">30 days</button>
+        <button data-range="90">90 days</button>
+      </div>
+      <span class="data-status"><i></i><b id="dataStatus">Demo dataset</b></span>
+    </section>
+
+    <section id="overview" class="view-section">
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-icon blue"><svg viewBox="0 0 24 24"><path d="M13 2 4.09 12.14A1 1 0 0 0 4.85 13.7H11l-1 8.3 8.91-10.14A1 1 0 0 0 18.15 10H12l1-8Z"/></svg></div>
+          <div><span>Total consumption</span><strong id="totalConsumption">1,842 MWh</strong><small class="good">↓ 6.4% vs. prior period</small></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-icon amber"><svg viewBox="0 0 24 24"><path d="M3 13h18v8H3v-8Zm2-3h14V8H5v2Zm3-4h8V4H8v2Z"/></svg></div>
+          <div><span>Average peak demand</span><strong id="peakDemand">74.8 MW</strong><small class="bad">↑ 3.2% vs. prior period</small></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-icon purple"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3ZM8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm8 2c-1.88 0-5.66.94-5.66 2.81V19h11.32v-3.19C21.66 13.94 17.88 13 16 13Zm-8 0C5.67 13 1 14.17 1 16.5V19h6v-3.19c0-.7.31-1.32.81-1.83A8.6 8.6 0 0 0 8 13Z"/></svg></div>
+          <div><span>Meter coverage</span><strong id="meterCoverage">92.6%</strong><small class="good">↑ 1.8 pts this month</small></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-icon green"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm-1 15-5-5 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8Z"/></svg></div>
+          <div><span>Quality score</span><strong id="qualityScore">96.8%</strong><small class="good">↑ 0.7 pts this month</small></div>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="panel load-panel">
+          <div class="panel-header">
+            <div><p class="panel-label">NETWORK LOAD</p><h2>Consumption profile</h2></div>
+            <div class="legend"><span><i class="actual"></i>Actual</span><span><i class="forecast"></i>Forecast</span></div>
+          </div>
+          <canvas id="loadChart" aria-label="Actual and forecast consumption chart"></canvas>
+        </article>
+
+        <article class="panel segment-panel">
+          <div class="panel-header"><div><p class="panel-label">CONSUMER MIX</p><h2>Segments</h2></div></div>
+          <div class="segment-chart">
+            <div class="donut" id="segmentDonut"><div><strong id="segmentTotal">22.0k</strong><span>meters</span></div></div>
+            <div class="segment-legend">
+              <div><span><i class="dot residential"></i>Residential</span><strong id="residentialValue">58%</strong></div>
+              <div><span><i class="dot commercial"></i>Commercial</span><strong id="commercialValue">27%</strong></div>
+              <div><span><i class="dot industrial"></i>Industrial</span><strong id="industrialValue">15%</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <article id="peaks" class="panel peak-panel">
+          <div class="panel-header">
+            <div><p class="panel-label">DEMAND EVENTS</p><h2>Peak periods</h2></div>
+            <button class="text-button" id="exportPeaks">Export</button>
+          </div>
+          <div class="peak-table">
+            <div class="table-head"><span>Period</span><span>Peak demand</span><span>Condition</span></div>
+            <div id="peakRows"></div>
+          </div>
+        </article>
+
+        <article id="recommendations" class="panel recommendation-panel">
+          <div class="panel-header"><div><p class="panel-label">NEXT BEST ACTIONS</p><h2>Recommendations</h2></div></div>
+          <div id="recommendationList" class="recommendation-list"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container"></div>
+    
+
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+
+        
+       function App() {
+
+        const [text, setText] = React.useState('')
+
+        function Render(event) {
+            setText(event.target.value)
+        }
+
+        function Reset() {
+            setText("")
+        }
+
+        function Example() {
+            setText("Alice")
+        }
+
+        return(
+            <>
+                <input type="text" onChange={Render} value={text} placeholder="Enter some Text"/>
+                <button onClick={Reset}>Reset</button>
+                <button onClick={Example}>Example</button>
+                <p>Hello {text}</p>
+            </>
+        )
+       }
+       const container = document.querySelector(".container")
+       ReactDOM.createRoot(container).render(<App />)
+    </script>
+</body>
+</html>
