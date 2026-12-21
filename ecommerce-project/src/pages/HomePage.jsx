@@ -4,7 +4,7 @@ export function HomePage() {
     return(
     <>
         <div className="header">
-      <div classNameName="left-section">
+      <div className="left-section">
         <a href="index.html" className="header-link">
           <img className="logo"
             src="images/logo-white.png" />
